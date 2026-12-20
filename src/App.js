@@ -1,26 +1,17 @@
 import "./App.css";
-import React from "react";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import Navbar from "./Pages/Home/Navbar";
 import Footer from "./Pages/Home/Footer";
-import  Home from "./Pages/Home/Homescreen";
+import Home from "./Pages/Home/Homescreen";
 
-
-function App() {
+export default function App() {
+  if (!["/", "/index.html"].includes(window.location.pathname)) {
+    return <div>404 Not Found</div>;
+  }
   return (
     <div className="Schnock">
-      <Router>
-        <div>
-          {window.location.pathname === '/' && <Navbar />}
-          <Routes>
-            <Route path="/" element={<Home />}></Route>
-            <Route path="*" element={<div>404 Not Found</div>}></Route>
-          </Routes>
-          {window.location.pathname === '/' && <Footer />}
-        </div>
-      </Router>
+      <Navbar />
+      <Home />
+      <Footer />
     </div>
   );
 }
-
-export default App;
