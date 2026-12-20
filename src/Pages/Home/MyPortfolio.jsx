@@ -23,7 +23,7 @@ export default function MyPortfolio() {
         {portfolio?.portfolio?.map((item, index) => (
           <div key={index} className="portfolio--section--card">
             <div className="portfolio--section--img">
-              <img src={item.src} alt={item.title} loading="lazy" />
+              <img src={item.src} alt={item.alt} loading="lazy" />
             </div>
             <div className="portfolio--section--card--content">
               <div>

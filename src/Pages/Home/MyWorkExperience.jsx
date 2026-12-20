@@ -23,7 +23,7 @@ export default function MyWorkExperience() {
           <tbody>
             {workExperience.workExperience.map((item, index) => (
               <tr key={index} onClick={() => window.open(item.url, '_blank', 'noopener,noreferrer')} style={{ cursor: 'pointer' }}>
-                <td className="career--item-img" ><img alt="" loading="lazy" src={item.image} width={250} height={250} /></td>
+                <td className="career--item-img" ><img alt={item.company + " logo"} aria-hidden="true" loading="lazy" src={item.image} width={250} height={250} /></td>
                 
                 <td className="career--item-description">
                   <ul>
