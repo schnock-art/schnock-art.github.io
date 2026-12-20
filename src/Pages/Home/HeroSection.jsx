@@ -15,7 +15,7 @@ export default function HeroSection() {
             Artist*/}
           </h1>
           <p className="hero--section-description">
-          I’m a Data Scientist and Machine Learning Engineer with a background in engineering and a Master’s degree in Data and Information Science.
+          I’m Jan Gebert, a Data Scientist and Machine Learning Engineer with a background in engineering and a Master’s degree in Data and Information Science.
           </p>
 
           <p className="hero--section-description">
@@ -38,19 +38,13 @@ export default function HeroSection() {
           Alongside my professional work, I explore algorithmic and generative art using Python, combining analytical thinking with creativity and a strong interest in image-based systems.
           </p>
 
-          <a
-            href={cvPdf}
-            download="CV Jan Gebert"
-            target="_blank"
-            rel="noreferrer"
-          >
-        <button className="btn btn-primary">
-          Download CV</button>
-        </a>
+          <a className="btn btn-primary" href={cvPdf} download="CV Jan Gebert.pdf">
+            Download CV
+          </a>
         </div>
       </div>
       <div className="hero--section--img">
-        <img src="./img/about-me.jpg" alt="Hero Section" />
+        <img src="./img/about-me.jpg" alt="Jan Gebert" />
       </div>
     </section>
   );

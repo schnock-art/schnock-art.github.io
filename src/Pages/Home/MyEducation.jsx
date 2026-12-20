@@ -22,8 +22,8 @@ export default function MyEducation() {
           </thead>
           <tbody>
             {education.education.map((item, index) => (
-              <tr key={index} onClick={() => window.open(item.url, '_blank')} style={{ cursor: 'pointer' }}>
-                <td className="education--item-img" ><img src={item.image} width={250} height={250} /></td>
+              <tr key={index} onClick={() => window.open(item.url, '_blank', 'noopener,noreferrer')} style={{ cursor: 'pointer' }}>
+                <td className="education--item-img" ><img alt="" loading="lazy" src={item.image} width={250} height={250} /></td>
                 <td>{item.title}</td>
                 <td>{item.school}</td>
                 <td>{item.start} - {item.end}</td>
