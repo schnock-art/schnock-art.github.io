@@ -10,7 +10,7 @@ export default function MySkills() {
         {skills?.skills?.map((item, index) => (
           <div key={index} className="skills--section--card">
             <div className="skills--section--img">
-              <img src={item.src} width={250} height={250}/>
+              <img loading="lazy" alt="" src={item.src} width={250} height={250}/>
             </div>
             <div className="skills--section--card--content">
               <h3 className="skills--section--title">{item.title}</h3>

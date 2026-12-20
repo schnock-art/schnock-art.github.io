@@ -22,13 +22,13 @@ export default function MyWorkExperience() {
           </thead>
           <tbody>
             {workExperience.workExperience.map((item, index) => (
-              <tr key={index} onClick={() => window.open(item.url, '_blank')} style={{ cursor: 'pointer' }}>
-                <td className="career--item-img" ><img src={item.image} width={250} height={250} /></td>
+              <tr key={index} onClick={() => window.open(item.url, '_blank', 'noopener,noreferrer')} style={{ cursor: 'pointer' }}>
+                <td className="career--item-img" ><img alt="" loading="lazy" src={item.image} width={250} height={250} /></td>
                 
                 <td className="career--item-description">
                   <ul>
                     {item.description.map((achievementItem, index) => (
-                    <li className="achievement-item">{achievementItem}</li>
+                    <li key={index} className="achievement-item">{achievementItem}</li>
                   ))}
                   </ul>
                 </td>

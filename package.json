@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "engines": {
-    "node": ">=12.x"
+    "node": ">=18"
   },
   "dependencies": {
     "@react-pdf/renderer": "^3.1.17",
@@ -20,7 +20,7 @@
     "start": "react-scripts start",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
-    "build": "react-scripts build"
+    "build": "react-scripts build && node scripts/prerender.cjs"
   },
   "browserslist": {
     "production": [
@@ -36,6 +36,7 @@
   },
   "devDependencies": {
     "@babel/plugin-proposal-private-property-in-object": "^7.16.7",
+    "esbuild": "^0.28.2",
     "gh-pages": "^6.3.0"
   }
 }

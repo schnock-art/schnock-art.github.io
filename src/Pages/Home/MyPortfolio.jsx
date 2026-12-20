@@ -12,10 +12,10 @@ export default function MyPortfolio() {
         </div>
         <div>
         <a href="https://github.com/schnock-art" target="_blank" rel="noopener noreferrer">
-          <button className="btn btn-github">
-            <SocialIcon className="social-icon" url="https://github.com/schnock-art" />
+          <span className="btn btn-github">
+            <SocialIcon className="social-icon" as="span" url="https://github.com/schnock-art" />
             Visit My GitHub
-          </button>
+          </span>
         </a>
         </div>
       </div>
@@ -23,7 +23,7 @@ export default function MyPortfolio() {
         {portfolio?.portfolio?.map((item, index) => (
           <div key={index} className="portfolio--section--card">
             <div className="portfolio--section--img">
-              <img src={item.src} alt="Placeholder" />
+              <img src={item.src} alt={item.title} loading="lazy" />
             </div>
             <div className="portfolio--section--card--content">
               <div>
@@ -43,9 +43,9 @@ export default function MyPortfolio() {
                   <path
                     d="M4.66667 1.66675H18V15.0001M18 1.66675L2 17.6667L18 1.66675Z"
                     stroke="currentColor"
-                    stroke-width="2.66667"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
+                    strokeWidth="2.66667"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                   />
                 </svg>
               </p>

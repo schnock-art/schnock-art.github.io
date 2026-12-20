@@ -718,3 +718,22 @@ input[type="checkbox"] {
     margin: auto;
   }
 }
+/* Fragment navigation should land below the fixed header. */
+section[id] { scroll-margin-top: 155px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+.nav__hamburger { padding: 0; border: 0; background: transparent; cursor: pointer; }
+.navbar--content:hover, .navbar--content:focus-visible { color: var(--primary); }
+@media (max-width: 1200px) {
+  .navbar--items:not(.active) { visibility: hidden; }
+}
+@media (max-width: 600px) {
+  .navbar { padding-inline: 12px 70px; }
+  .hero--section, .skills--section, .portfolio--section, .footer--container { padding-inline: 20px; }
+  .hero--section--title, .skills--section--heading, .section--heading {
+    font-size: clamp(28px, 8.5vw, 48px);
+    line-height: 1.2;
+  }
+  .hero--section-description { font-size: 18px; line-height: 1.5; }
+}

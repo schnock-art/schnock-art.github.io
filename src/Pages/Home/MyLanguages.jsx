@@ -20,7 +20,7 @@ export default function MyLanguages() {
           </thead>
           <tbody>
             {languages.languages.map((item, index) => (
-              <tr key={index} onClick={() => window.open(item.url, '_blank')} style={{ cursor: 'pointer' }}>
+              <tr key={index}>
                 <td>{item.language}</td>
                 <td>{item.level}</td>
                 <td>{item.certification}</td>

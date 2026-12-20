@@ -1,36 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import data from "../../../data/sections.json";
+import HeroSection from "../HeroSection";
+import MySkills from "../MySkills";
+import MyWorkExperience from "../MyWorkExperience";
+import MyEducation from "../MyEducation";
+import MyLanguages from "../MyLanguages";
+import MyPortfolio from "../MyPortfolio";
+
+const components = { HeroSection, MySkills, MyWorkExperience, MyEducation, MyLanguages, MyPortfolio };
 
 export default function Home() {
-  const [sections, setSections] = useState([]);
-
-  useEffect(() => {
-    async function loadSections() {
-      try {
-        // Load the content from index.json
-        const sections = await import('../../../data/sections.json');
-
-        // Focus on the 'sections' part for dynamic component imports
-        const importedSections = await Promise.all(
-          sections.sections.map(item => 
-            import(`../${item.section}`).then(module => module.default)
-          )
-        );
-
-        setSections(importedSections);
-      } catch (error) {
-        console.error('Failed to load sections:', error);
-      }
-    }
-
-    loadSections();
-  }, []);
-
   return (
-    <>
-      {sections.map((Section, index) => (
-        <Section key={index} />
-      ))}
-      
-    </>
+    <main>
+      {data.sections.map(({ id, section }) => {
+        const Section = components[section];
+        return <Section key={id} />;
+      })}
+    </main>
   );
 }

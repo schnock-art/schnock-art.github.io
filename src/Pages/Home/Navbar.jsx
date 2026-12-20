@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-scroll";
 import SocialIconsDiv from "./SocialIcons";
 import sections from "../../data/sections.json";
 
 function Navbar() {
   const [navActive, setNavActive] = useState(false);
+
+  const [current, setCurrent] = useState("heroSection");
 
   const toggleNav = () => {
     setNavActive(!navActive);
@@ -15,59 +16,51 @@ function Navbar() {
   };
 
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth <= 500) {
-        closeMenu;
-      }
+    const handleResize = () => setNavActive(false);
+    const targets = sections.sections.map(({ to }) => document.getElementById(to));
+    const updateSection = () => {
+      const visible = targets.filter(el => el && el.getBoundingClientRect().top <= 160);
+      if (visible.length) setCurrent(visible[visible.length - 1].id);
     };
-
+    updateSection();
+    window.addEventListener("scroll", updateSection, { passive: true });
     window.addEventListener("resize", handleResize);
-
     return () => {
+      window.removeEventListener("scroll", updateSection);
       window.removeEventListener("resize", handleResize);
     };
-  }, []);
-
-  useEffect(() => {
-    if (window.innerWidth <= 1200) {
-      closeMenu;
-    }
   }, []);
 
   return (
     <nav className={`navbar ${navActive ? "active" : ""}`}>
       <div>
-        <img src="./img/logo.png" alt="Logo"  width="120" height="120" viewBox="0 0 187 40" />
+        <img src="./img/logo.png" alt="Jan Gebert"  width="120" height="120" viewBox="0 0 187 40" />
       </div>
-      <a
+      <button type="button" aria-label="Toggle navigation" aria-expanded={navActive}
         className={`nav__hamburger ${navActive ? "active" : ""}`}
         onClick={toggleNav}
       >
         <span className="nav__hamburger__line"></span>
         <span className="nav__hamburger__line"></span>
         <span className="nav__hamburger__line"></span>
-      </a>
+      </button>
       <div className={`navbar--items ${navActive ? "active" : ""}`}>
         <ul>
           {sections?.sections?.map((item, index) => (
-          <li>
-            <Link
+          <li key={item.id}>
+            <a
               onClick={closeMenu}
-              activeClass="navbar--active-content"
-              spy={true}
-              smooth={true}
-              offset={-70}
-              duration={500}
-              to={item.to}
-              className="navbar--content"
+              href={"#" + item.to}
+              aria-current={current === item.to ? "location" : undefined}
+              className={current === item.to ? "navbar--content navbar--active-content" : "navbar--content"}
             >
               {item.title}
-            </Link>
+            </a>
           </li>
           ))}
-        </ul>     
-      </div>  
-      <SocialIconsDiv />      
+        </ul>
+      </div>
+      <SocialIconsDiv />
     </nav>
   );
 }
