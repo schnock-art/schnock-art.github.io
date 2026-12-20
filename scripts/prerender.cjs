@@ -18,9 +18,8 @@ async function prerender() {
   const html = fs.readFileSync(output, 'utf8');
   const root = '<div id="root"></div>';
   if (!html.includes(root) || !html.includes('<head>')) throw Error('Unexpected build template');
-  const assets = JSON.parse(fs.readFileSync('build/asset-manifest.json', 'utf8'));
-  const cv = Object.values(assets.files).find(url => url.includes('/CV Jan Gebert.') && url.endsWith('.pdf'));
-  if (!cv || !fs.existsSync('build' + cv)) throw Error('Missing CV asset');
+  const cv = fs.readdirSync('build/static/media').find(name => name.startsWith('CV Jan Gebert-') && name.endsWith('.pdf'));
+  if (!cv || !fs.existsSync('build/static/media/' + cv)) throw Error('Missing CV asset');
 
   // Compile only the content components. Reuse the client build's hashed PDF.
   const entry = './build/prerender.cjs';
@@ -31,7 +30,7 @@ async function prerender() {
     plugins: [{
       name: 'cv',
       setup(builder) {
-        builder.onLoad({ filter: /\.pdf$/ }, () => ({ contents: cv, loader: 'text' }));
+        builder.onLoad({ filter: /\.pdf$/ }, () => ({ contents: '/static/media/' + cv, loader: 'text' }));
       },
     }],
   });
